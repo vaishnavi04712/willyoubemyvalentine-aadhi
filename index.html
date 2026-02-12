@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Aadhi… My Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  background: linear-gradient(to bottom right, #ff99cc, #ffc0cb);
+  overflow: hidden;
+  color: #990033;
+}
+
+.page {
+  display: none;
+  padding: 40px;
+  animation: fade 1.5s ease-in-out;
+}
+
+.active {
+  display: block;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  margin: 15px;
+  border-radius: 30px;
+  border: none;
+  background: #ff3366;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: #cc0052;
+}
+
+#noBtn {
+  position: absolute;
+}
+
+.glow {
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff4da6; }
+  to { text-shadow: 0 0 25px #ff1a75; }
+}
+
+.ring {
+  font-size: 70px;
+  animation: pop 1s ease forwards;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+
+/* Firework particles */
+.firework {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+img {
+  margin: 10px;
+  border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="proposal" class="page active">
+  <h1 class="glow">Aadhi… Will You Be My Valentine? 💍</h1>
+  <button onclick="yesClicked()">YES 💖</button>
+  <button id="noBtn" onmouseover="moveNo()">NO 😏</button>
+</div>
+
+<!-- RING CELEBRATION -->
+<div id="ringPage" class="page">
+  <div class="ring">💍</div>
+  <h1 class="glow">YOU SAID YESSS 😭❤️</h1>
+  <h2>My heart is celebrating you 🎆</h2>
+  <button onclick="showPerks()">See Our Future ➡</button>
+</div>
+
+<!-- PERKS -->
+<div id="perks" class="page">
+  <h1 class="glow">Perks of Dating Sai 💕</h1>
+  <p>🥞 Daily dosa service</p>
+  <p>🤗 Endless cuddles</p>
+  <p>👶 Cute lil babies</p>
+  <p>👑 Treated like my king</p>
+  <p>🏡 Peaceful loving home</p>
+  <button onclick="showGifts()">Reveal Your Gifts 🎁</button>
+</div>
+
+<!-- GIFTS MENU -->
+<div id="gifts" class="page">
+  <h1>Choose Your Gift 💝</h1>
+  <button onclick="gift1()">Gift 1 📸</button>
+  <button onclick="gift2()">Gift 2 🎶</button>
+  <button onclick="gift3()">Gift 3 💌</button>
+</div>
+
+<!-- GIFT 1 -->
+<div id="gift1" class="page">
+  <h1>Our Beautiful Memories 📸</h1>
+  <img src="pic1.jpg" width="220">
+  <img src="pic2.jpg" width="220">
+  <img src="pic3.jpg" width="220">
+  <br><br>
+  <button onclick="finalPage()">Final Surprise ➡</button>
+</div>
+
+<!-- GIFT 2 -->
+<div id="gift2" class="page">
+  <h1>Our Songs 🎶</h1>
+  <p><a href="YOUR_LINK_1" target="_blank">Song 1</a></p>
+  <p><a href="YOUR_LINK_2" target="_blank">Song 2</a></p>
+  <p><a href="YOUR_LINK_3" target="_blank">Song 3</a></p>
+  <button onclick="finalPage()">Final Surprise ➡</button>
+</div>
+
+<!-- GIFT 3 -->
+<div id="gift3" class="page">
+  <h1>Why I Love You 💌</h1>
+  <p>
+  You are my calm and my chaos.
+  My safest place and my biggest adventure.
+  With you I see a future filled with laughter,
+  our tiny little family,
+  a peaceful home,
+  and a lifetime of love.
+  I choose you. Always.
+  </p>
+  <button onclick="finalPage()">Final Surprise ➡</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="final" class="page">
+  <h1 class="glow">Can’t wait to meet you soon my Valentine ❤️</h1>
+  <h2>Forever Yours, Sai 💕</h2>
+</div>
+
+<script>
+
+function hideAll() {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+}
+
+function yesClicked() {
+  hideAll();
+  document.getElementById('ringPage').classList.add('active');
+  launchFireworks();
+}
+
+function showPerks() {
+  hideAll();
+  document.getElementById('perks').classList.add('active');
+}
+
+function showGifts() {
+  hideAll();
+  document.getElementById('gifts').classList.add('active');
+}
+
+function gift1() {
+  hideAll();
+  document.getElementById('gift1').classList.add('active');
+}
+
+function gift2() {
+  hideAll();
+  document.getElementById('gift2').classList.add('active');
+}
+
+function gift3() {
+  hideAll();
+  document.getElementById('gift3').classList.add('active');
+}
+
+function finalPage() {
+  hideAll();
+  document.getElementById('final').classList.add('active');
+}
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+/* Falling hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+
+/* Fireworks */
+function launchFireworks() {
+  for (let i = 0; i < 15; i++) {
+    setTimeout(createFirework, i * 300);
+  }
+}
+
+function createFirework() {
+  const colors = ["#ff0000", "#ff69b4", "#ffd700", "#ffffff"];
+  const x = Math.random() * window.innerWidth;
+  const y = Math.random() * window.innerHeight / 2;
+
+  for (let i = 0; i < 30; i++) {
+    const particle = document.createElement("div");
+    particle.classList.add("firework");
+    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+    particle.style.left = x + "px";
+    particle.style.top = y + "px";
+    document.body.appendChild(particle);
+
+    const angle = Math.random() * 2 * Math.PI;
+    const velocity = Math.random() * 100 + 50;
+
+    const dx = Math.cos(angle) * velocity;
+    const dy = Math.sin(angle) * velocity;
+
+    particle.animate([
+      { transform: "translate(0,0)", opacity: 1 },
+      { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 }
+    ], {
+      duration: 1200,
+      easing: "ease-out"
+    });
+
+    setTimeout(() => particle.remove(), 1200);
+  }
+}
+
+</script>
+
+</body>
+</html>
